@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homenagem - Meu Novo Sorriso</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #1a1a1a;
+            color: #f5f5f5;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        .section:nth-child(1) {
+            animation: fadeInUp 1.2s ease-out 0.5s forwards;
+        }
+
+        .section:nth-child(2) {
+            animation: slideInLeft 1.2s ease-out 1s forwards;
+        }
+
+        .section:nth-child(3) {
+            animation: zoomIn 1.2s ease-out 1.5s forwards;
+        }
+
+        .section:nth-child(4) {
+            animation: slideInRight 1.2s ease-out 2s forwards;
+        }
+
+        .section:nth-child(5) {
+            animation: fadeInUp 1.2s ease-out 2.5s forwards;
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes slideInLeft {
+            0% {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            0% {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes zoomIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .text-block {
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .text-block h1 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        .text-block h2 {
+            font-size: 2rem;
+            font-weight: 400;
+            margin-bottom: 2rem;
+            color: #e0e0e0;
+            letter-spacing: 0.5px;
+        }
+
+        .text-block p {
+            font-size: 1.3rem;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+            color: #d0d0d0;
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        .text-block p:hover {
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .highlight {
+            color: #4a9eff;
+            font-weight: 500;
+        }
+
+        .gratitude {
+            font-size: 1.4rem;
+            font-weight: 400;
+            color: #ffffff;
+            font-style: italic;
+        }
+
+        .final-section {
+            background: radial-gradient(circle at center, rgba(74, 158, 255, 0.15) 0%, rgba(26, 26, 26, 1) 70%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(74, 158, 255, 0.1) 50%, transparent 70%);
+            animation: shimmer 4s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { transform: translateX(-100%); opacity: 0; }
+            50% { transform: translateX(100%); opacity: 1; }
+        }
+
+        .final-text-1 {
+            animation: typewriter 2s steps(40) 3s forwards, glow 1s 5s ease-in-out infinite alternate;
+            opacity: 0;
+            border-right: 2px solid #4a9eff;
+            white-space: nowrap;
+            overflow: hidden;
+            width: 0;
+            margin: 0 auto 2rem;
+        }
+
+        .final-text-2 {
+            animation: slideUpFade 1.5s 6s ease-out forwards, pulse 2s 7.5s ease-in-out infinite;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .final-gratitude {
+            animation: zoomInGlow 2s 8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            opacity: 0;
+            transform: scale(0.5);
+            font-size: 2rem !important;
+            background: linear-gradient(45deg, #4a9eff, #ffffff, #4a9eff);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(74, 158, 255, 0.5);
+        }
+
+        .heart-animation {
+            font-size: 3rem;
+            position: absolute;
+            bottom: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: heartBeat 1.5s 10s ease-in-out infinite, float 3s 10s ease-in-out infinite;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        @keyframes typewriter {
+            0% { width: 0; }
+            100% { width: 100%; opacity: 1; }
+        }
+
+        @keyframes glow {
+            0% { text-shadow: 0 0 5px rgba(74, 158, 255, 0.5); }
+            100% { text-shadow: 0 0 20px rgba(74, 158, 255, 0.8), 0 0 30px rgba(74, 158, 255, 0.6); }
+        }
+
+        @keyframes slideUpFade {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes zoomInGlow {
+            0% { 
+                opacity: 0; 
+                transform: scale(0.5); 
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% { 
+                opacity: 1; 
+                transform: scale(1); 
+                background-position: 200% 50%;
+                animation: gradientShift 3s ease-in-out infinite;
+            }
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.8; }
+            50% { transform: translateX(-50%) scale(1.2); opacity: 1; }
+        }
+
+        @keyframes float {
+             0%, 100% { transform: translateX(-50%) translateY(0px); }
+             50% { transform: translateX(-50%) translateY(-10px); }
+         }
+
+         /* Forgotten Smile Section Animations */
+         .forgotten-smile-section {
+             position: relative;
+             padding: 80px 20px;
+             background: radial-gradient(ellipse at center, rgba(139, 69, 19, 0.1) 0%, transparent 70%);
+             overflow: hidden;
+         }
+
+         .forgotten-smile-text-1 {
+             font-size: 2.8rem !important;
+             font-weight: 300;
+             color: #d4af37;
+             text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+             animation: fadeInWithSadness 3s ease-out forwards, textGlow 4s ease-in-out infinite;
+             opacity: 0;
+             transform: translateY(50px);
+             line-height: 1.4;
+             margin-bottom: 40px;
+         }
+
+         .forgotten-smile-text-2 {
+             font-size: 2.4rem !important;
+             font-weight: 300;
+             color: #b8860b;
+             text-shadow: 0 0 15px rgba(184, 134, 11, 0.4);
+             animation: slideInFromDarkness 4s ease-out 2s forwards, subtleFloat 6s ease-in-out 5s infinite;
+             opacity: 0;
+             transform: translateX(-100px);
+             line-height: 1.5;
+         }
+
+         .emotional-overlay {
+             position: absolute;
+             top: 0;
+             left: 0;
+             right: 0;
+             bottom: 0;
+             background: linear-gradient(45deg, 
+                 rgba(139, 69, 19, 0.1) 0%, 
+                 rgba(184, 134, 11, 0.05) 50%, 
+                 rgba(212, 175, 55, 0.1) 100%);
+             animation: emotionalPulse 8s ease-in-out infinite;
+             pointer-events: none;
+         }
+
+         @keyframes fadeInWithSadness {
+             0% {
+                 opacity: 0;
+                 transform: translateY(50px) scale(0.8);
+                 filter: blur(10px);
+             }
+             50% {
+                 opacity: 0.7;
+                 transform: translateY(20px) scale(0.95);
+                 filter: blur(2px);
+             }
+             100% {
+                 opacity: 1;
+                 transform: translateY(0) scale(1);
+                 filter: blur(0);
+             }
+         }
+
+         @keyframes textGlow {
+             0%, 100% {
+                 text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+             }
+             50% {
+                 text-shadow: 0 0 40px rgba(212, 175, 55, 0.8), 0 0 60px rgba(212, 175, 55, 0.3);
+             }
+         }
+
+         @keyframes slideInFromDarkness {
+             0% {
+                 opacity: 0;
+                 transform: translateX(-100px) scale(0.9);
+                 filter: brightness(0.3) blur(5px);
+             }
+             60% {
+                 opacity: 0.8;
+                 transform: translateX(10px) scale(1.02);
+                 filter: brightness(0.8) blur(1px);
+             }
+             100% {
+                 opacity: 1;
+                 transform: translateX(0) scale(1);
+                 filter: brightness(1) blur(0);
+             }
+         }
+
+         @keyframes subtleFloat {
+             0%, 100% {
+                 transform: translateY(0px) translateX(0px);
+             }
+             25% {
+                 transform: translateY(-8px) translateX(3px);
+             }
+             50% {
+                 transform: translateY(-15px) translateX(0px);
+             }
+             75% {
+                 transform: translateY(-8px) translateX(-3px);
+             }
+         }
+
+         @keyframes emotionalPulse {
+             0%, 100% {
+                 opacity: 0.1;
+                 transform: scale(1);
+             }
+             50% {
+                 opacity: 0.3;
+                 transform: scale(1.05);
+             }
+         }
+
+         /* Responsividade para seção forgotten smile */
+         @media (max-width: 768px) {
+             .forgotten-smile-text-1 {
+                 font-size: 2.2rem !important;
+                 margin-bottom: 30px;
+             }
+             
+             .forgotten-smile-text-2 {
+                 font-size: 1.9rem !important;
+             }
+             
+             .forgotten-smile-section {
+                 padding: 60px 15px;
+             }
+         }
+
+         @media (max-width: 480px) {
+             .forgotten-smile-text-1 {
+                 font-size: 1.8rem !important;
+                 margin-bottom: 25px;
+             }
+             
+             .forgotten-smile-text-2 {
+                 font-size: 1.5rem !important;
+             }
+             
+             .forgotten-smile-section {
+                 padding: 40px 10px;
+             }
+         }
+
+         .image-showcase-section {
+             background: radial-gradient(circle at center, rgba(74, 158, 255, 0.08) 0%, rgba(26, 26, 26, 1) 80%);
+             position: relative;
+         }
+
+         .showcase-container {
+             gap: 3rem;
+             justify-content: center;
+             align-items: center;
+             margin: 3rem 0;
+         }
+
+         .showcase-image {
+             max-width: 350px !important;
+             max-height: 350px !important;
+             border-radius: 20px;
+             box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+             transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+             filter: brightness(0.95) contrast(1.1);
+         }
+
+         .showcase-left {
+             animation: swingLeft 3s ease-in-out infinite, glowPulse 4s ease-in-out infinite;
+             transform-origin: top center;
+         }
+
+         .showcase-right {
+             animation: swingRight 3s ease-in-out infinite 1.5s, glowPulse 4s ease-in-out infinite 2s;
+             transform-origin: top center;
+         }
+
+         .showcase-image:hover {
+             transform: scale(1.15) rotateY(5deg);
+             box-shadow: 0 25px 80px rgba(74, 158, 255, 0.4);
+             filter: brightness(1.1) contrast(1.2);
+             z-index: 10;
+         }
+
+         @keyframes swingLeft {
+             0%, 100% { transform: rotate(-3deg) translateY(0px); }
+             25% { transform: rotate(2deg) translateY(-8px); }
+             50% { transform: rotate(-1deg) translateY(-15px); }
+             75% { transform: rotate(1deg) translateY(-8px); }
+         }
+
+         @keyframes swingRight {
+             0%, 100% { transform: rotate(3deg) translateY(0px); }
+             25% { transform: rotate(-2deg) translateY(-8px); }
+             50% { transform: rotate(1deg) translateY(-15px); }
+             75% { transform: rotate(-1deg) translateY(-8px); }
+         }
+
+         @keyframes glowPulse {
+             0%, 100% { 
+                 box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4), 0 0 20px rgba(74, 158, 255, 0.2);
+             }
+             50% { 
+                 box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(74, 158, 255, 0.4);
+             }
+         }
+
+        .image-container {
+            margin: 2rem 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .image-container img {
+            max-width: 200px;
+            max-height: 200px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            object-fit: cover;
+            cursor: pointer;
+            filter: brightness(0.9);
+        }
+
+        .image-container img:hover {
+            transform: scale(1.2);
+            box-shadow: 0 20px 60px rgba(74, 158, 255, 0.4);
+            filter: brightness(1.1);
+            z-index: 10;
+            position: relative;
+        }
+
+        .professional {
+            margin: 1rem 0;
+            padding: 1rem;
+            border-left: 3px solid #4a9eff;
+            background: rgba(74, 158, 255, 0.1);
+            border-radius: 0 10px 10px 0;
+            transition: all 0.3s ease;
+            transform: translateX(-10px);
+            opacity: 0.8;
+        }
+
+        .professional:hover {
+            transform: translateX(0);
+            background: rgba(74, 158, 255, 0.2);
+            border-left-width: 5px;
+            opacity: 1;
+            box-shadow: 0 5px 20px rgba(74, 158, 255, 0.2);
+        }
+
+        .scroll-indicator {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #888;
+            font-size: 0.9rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .section {
+                padding: 1.5rem 1rem;
+                min-height: 90vh;
+            }
+
+            .text-block {
+                max-width: 90%;
+            }
+
+            .text-block h1 {
+                font-size: 2rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .text-block h2 {
+                font-size: 1.5rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .text-block p {
+                font-size: 1.1rem;
+                margin-bottom: 1.2rem;
+            }
+
+            .image-container {
+                 gap: 0.8rem;
+                 margin: 1.5rem 0;
+             }
+
+             .image-container img {
+                 max-width: 140px;
+                 max-height: 140px;
+             }
+
+             .showcase-image {
+                 max-width: 180px !important;
+                 max-height: 180px !important;
+                 border-radius: 10px;
+             }
+
+             .showcase-container {
+                 flex-direction: column;
+                 gap: 1rem;
+             }
+
+             .image-container img:hover {
+                 transform: scale(1.15);
+             }
+
+             .showcase-container {
+                 gap: 2rem;
+                 margin: 2rem 0;
+             }
+
+             .showcase-image {
+                 max-width: 280px !important;
+                 max-height: 280px !important;
+                 border-radius: 15px;
+             }
+
+            .professional {
+                margin: 0.8rem 0;
+                padding: 0.8rem;
+                font-size: 0.95rem;
+            }
+
+            .scroll-indicator {
+                font-size: 0.8rem;
+                bottom: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section {
+                padding: 1rem 0.8rem;
+                min-height: 85vh;
+            }
+
+            .text-block {
+                max-width: 95%;
+            }
+
+            .text-block h1 {
+                font-size: 1.8rem;
+                margin-bottom: 1.2rem;
+                line-height: 1.3;
+            }
+
+            .text-block h2 {
+                font-size: 1.3rem;
+                margin-bottom: 1.2rem;
+                line-height: 1.4;
+            }
+
+            .text-block p {
+                font-size: 1rem;
+                margin-bottom: 1rem;
+                line-height: 1.5;
+            }
+
+            .image-container {
+                 flex-direction: column;
+                 align-items: center;
+                 gap: 1rem;
+                 margin: 1.2rem 0;
+             }
+
+             .image-container img {
+                 max-width: 160px;
+                 max-height: 160px;
+                 border-radius: 12px;
+             }
+
+             .image-container img:hover {
+                 transform: scale(1.1);
+             }
+
+             .showcase-container {
+                 flex-direction: column;
+                 gap: 1.5rem;
+                 margin: 1.5rem 0;
+             }
+
+             .showcase-image {
+                 max-width: 220px !important;
+                 max-height: 220px !important;
+                 border-radius: 12px;
+             }
+
+            .professional {
+                margin: 0.6rem 0;
+                padding: 0.7rem;
+                font-size: 0.9rem;
+                border-radius: 0 8px 8px 0;
+            }
+
+            .gratitude {
+                 font-size: 1.2rem;
+             }
+
+             .final-gratitude {
+                 font-size: 1.5rem !important;
+             }
+
+             .final-text-1 {
+                 font-size: 1.1rem;
+             }
+
+             .heart-animation {
+                 font-size: 2.5rem;
+                 bottom: 15%;
+             }
+
+            .highlight {
+                font-size: 1.05rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .section {
+                padding: 0.8rem 0.6rem;
+            }
+
+            .text-block h1 {
+                font-size: 1.6rem;
+            }
+
+            .text-block h2 {
+                font-size: 1.2rem;
+            }
+
+            .text-block p {
+                font-size: 0.95rem;
+            }
+
+            .image-container img {
+                max-width: 140px;
+                max-height: 140px;
+            }
+
+            .professional {
+                 padding: 0.6rem;
+                 font-size: 0.85rem;
+             }
+
+             .final-gratitude {
+                 font-size: 1.3rem !important;
+             }
+
+             .final-text-1, .final-text-2 {
+                 font-size: 0.95rem;
+             }
+
+             .heart-animation {
+                 font-size: 2rem;
+                 bottom: 10%;
+             }
+        }
+
+        /* Efeito de parallax suave */
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, rgba(74, 158, 255, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Seção 1 - Introdução -->
+    <section class="section">
+        <div class="text-block forgotten-smile-section">
+            <p class="forgotten-smile-text-1">"Por muito tempo, eu me esqueci de como era sorrir."</p>
+            <p class="forgotten-smile-text-2">"A alegria de uma gargalhada, a confiança de um sorriso aberto... pareciam distantes."</p>
+            <div class="emotional-overlay"></div>
+        </div>
+    </section>
+
+    <!-- Seção 2 - A Virada -->
+    <section class="section">
+        <div class="text-block">
+            <p>"Até que encontrei anjos em forma de profissionais."</p>
+            <p>"Esta é a minha homenagem a quem me devolveu muito mais que um sorriso."</p>
+            <div class="image-container">
+                <img src="Imagem do WhatsApp de 2025-08-26 à(s) 12.49.35_1ec90a60.jpg" alt="Momento especial 1">
+                <img src="Imagem do WhatsApp de 2025-08-26 à(s) 12.49.35_292a6886.jpg" alt="Momento especial 2">
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção 3 - Agradecimentos Individuais -->
+    <section class="section">
+        <div class="text-block">
+            <h2>Meus Agradecimentos</h2>
+            
+            <div class="professional">
+                <p>"Ao <span class="highlight">Dr. Felipe Miguel</span>, o arquiteto que projetou minha felicidade."</p>
+            </div>
+            
+            <div class="professional">
+                <p>"Ao <span class="highlight">Dr. Rafael</span>, por suas mãos firmes que me trouxeram segurança."</p>
+            </div>
+            
+            <div class="professional">
+                <p>"Ao <span class="highlight">Dr. Gustavo</span>, pela calma e precisão em cada detalhe."</p>
+            </div>
+            
+            <div class="professional">
+                <p>"À <span class="highlight">Dra. Fernanda</span>, pelo toque gentil e o cuidado de uma artista."</p>
+            </div>
+            
+            <div class="professional">
+                <p>"À <span class="highlight">Fernanda (assistente)</span>, pelo acolhimento que transformava cada visita."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção 4 - Mais Imagens -->
+    <section class="section image-showcase-section">
+        <div class="text-block">
+            <div class="image-container showcase-container">
+                <img src="Imagem do WhatsApp de 2025-08-26 à(s) 12.49.35_36b08eb2.jpg" alt="Resultado incrível 1" class="showcase-image showcase-left">
+                <img src="Imagem do WhatsApp de 2025-08-26 à(s) 12.49.35_76635ab7.jpg" alt="Resultado incrível 2" class="showcase-image showcase-right">
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção 5 - Conclusão -->
+    <section class="section final-section">
+        <div class="text-block">
+            <p class="final-text-1">"Hoje, meu sorriso não é apenas estético."</p>
+            <p class="final-text-2">"É um reflexo da competência e do carinho de vocês."</p>
+            <p class="gratitude final-gratitude">"Minha eterna gratidão."</p>
+            <div class="heart-animation">💙</div>
+        </div>
+    </section>
+
+    <div class="scroll-indicator">
+        ↓ Role para baixo ↓
+    </div>
+
+    <script>
+        // Remove o indicador de scroll após o usuário começar a rolar
+        let scrolled = false;
+        window.addEventListener('scroll', function() {
+            if (!scrolled) {
+                document.querySelector('.scroll-indicator').style.display = 'none';
+                scrolled = true;
+            }
+        });
+
+        // Animação baseada no scroll para melhor experiência
+        const sections = document.querySelectorAll('.section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        });
+
+        sections.forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(50px)';
+            section.style.transition = 'opacity 1s ease-out, transform 1s ease-out';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
